@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme{
+    /* dark  */
+    --color-background-dark: oklch(21% 0.034 264.665);
+    --color-regular-font-dark: #fff;
+    --color-header-font-dark: oklch(82.8% 0.189 84.429);
+    --color-action-font-dark: oklch(0.8 0.2 67.44);
+    /* light  */
+    --color-background-light: oklch(0.99 0 0);
+    --color-regular-font-light: #000;
+    --color-header-font-light:oklch(0.77 0.17 65.36);
+    /* General */
+    --color-hover: oklch(82.8% 0.189 84.429);
+}
+
+@layer base{
+    html{
+        scroll-behavior: smooth;
+    }
+    body{
+        background-color: var(--color-background-dark);
+        color: var(--color-regular-font-dark);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+}
