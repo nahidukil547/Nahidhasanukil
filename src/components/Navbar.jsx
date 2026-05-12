@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
@@ -10,13 +10,32 @@ function Navbar() {
         </a>
             <ul className="flex p-1 text-sm text-body font-medium" aria-labelledby="user-menu-button">
               <li>
-                <a className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"><Link to={'/home'}>Dashboard</Link></a>
+                <a className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"><NavLink className={({ isActive }) =>
+      `inline-flex items-center w-full p-2 rounded hover:bg-neutral-tertiary-medium hover:text-heading ${
+        isActive ? "text-red-500" : "text-white"
+      }`
+    } to={'/home'}>Dashboard</NavLink></a>
               </li>
               <li>
-                <a className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"><Link to={'/registration'}>Form</Link></a>
+                <a className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"><NavLink className={({ isActive }) =>
+      `inline-flex items-center w-full p-2 rounded hover:bg-neutral-tertiary-medium hover:text-heading ${
+        isActive ? "text-red-500" : "text-white"
+      }`
+    } to={'/registration'}>Form</NavLink></a>
               </li>
               <li>
-                <a className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"><Link to={'/products'}>Products</Link></a>
+                <a className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"><NavLink className={({ isActive }) =>
+      `inline-flex items-center w-full p-2 rounded hover:bg-neutral-tertiary-medium hover:text-heading ${
+        isActive ? "text-red-500" : "text-white"
+      }`
+    } to={'/products'}>Products</NavLink></a>
+              </li>
+              <li>
+                  <NavLink className={({ isActive }) =>
+      `inline-flex items-center w-full p-2 mt-2 rounded hover:bg-neutral-tertiary-medium hover:text-heading ${
+        isActive ? "text-red-500" : "text-white"
+      }`
+    } to={'/blogs'}>Blogs</NavLink>
               </li>
             </ul>
       </div>

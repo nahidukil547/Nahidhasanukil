@@ -1,14 +1,22 @@
-  import './App.css'
-  import Header from './components/Header'
-  import SignUpForm from './components/SignUpForm'
-  import { Route, Routes } from 'react-router-dom'
-  import  Navbar  from './components/Navbar'
-  import RegisterSection from './layouts/RegisterSection'
-  import LoginForm from './components/LoginForm'
-  import HeroSection from './layouts/HeroSection'
-  import Product from './components/product'
+import './App.css'
+import Header from './components/Header'
+import SignUpForm from './components/SignUpForm'
+import { Route, Routes } from 'react-router-dom'
+import  Navbar  from './components/Navbar'
+import RegisterSection from './layouts/RegisterSection'
+import LoginForm from './components/LoginForm'
+import HeroSection from './layouts/HeroSection'
+import Product from './components/product'
 import ProductSection from './layouts/ProductSection'
 import ProductDetails from './components/ProductDetails'
+import Blogs from './components/Blogs'
+import BlogsSection from './layouts/BlogsSections'
+import BlogDetails from './components/BlogDetails'
+
+
+
+
+
   function App() {
     return (
       <>
@@ -30,6 +38,10 @@ import ProductDetails from './components/ProductDetails'
                 <Route path='products' element={<ProductSection/>} >
                   <Route index element={<Product />}/>
                   <Route path=':id' element={<ProductDetails />}/>
+                </Route>
+                <Route path='blogs' element={<BlogsSection />}>
+                  <Route index element= {<Blogs />}/>
+                  <Route path=':slug' element={<BlogDetails/>}/>
                 </Route>
                   
                 <Route path='*'  element={ <h1>404 Not found</h1> }/>
