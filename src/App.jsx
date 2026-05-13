@@ -12,7 +12,8 @@ import ProductDetails from './components/ProductDetails'
 import Blogs from './components/Blogs'
 import BlogsSection from './layouts/BlogsSections'
 import BlogDetails from './components/BlogDetails'
-
+import TechBlog from './components/TechBlog'
+import DecorationBlog from './components/DecorationBlog'
 
 
 
@@ -41,9 +42,10 @@ import BlogDetails from './components/BlogDetails'
                 </Route>
                 <Route path='blogs' element={<BlogsSection />}>
                   <Route index element= {<Blogs />}/>
-                  <Route path=':slug' element={<BlogDetails/>}/>
+                  <Route path='tech' element={<TechBlog/>}/>
+                  <Route path='decoration' element={<DecorationBlog/>}/>
+                  <Route path=':slug' element={<BlogDetails/>}/> 
                 </Route>
-                  
                 <Route path='*'  element={ <h1>404 Not found</h1> }/>
             </Routes>
         </div>
