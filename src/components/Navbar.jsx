@@ -34,7 +34,7 @@ function Navbar() {
     } to={'/blogs'}>Blogs</NavLink>
               </li>
               <li>
-                <NavLink className={({isActive}) => `inline-flex items-center w-full p-2 mt-2 rounded hover:bg-neutral-tertiary-medium hover:text-heading ${
+                <NavLink to={'/'} className={({isActive}) => `inline-flex items-center w-full p-2 mt-2 rounded hover:bg-neutral-tertiary-medium hover:text-heading ${
         isActive ? "text-red-500" : "text-white"
       }`}>
         Permission

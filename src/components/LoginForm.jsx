@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form"
 
-function SignUpForm(){
-   function onSubmit (data){
-    alert(`The email is ${data.email} and the password is ${data.password}`)
+function LoginForm(){
+    const [user, setUser] = useState({name: '', is_active: false})
+   function onSubmit (data, event){
+    // alert(`The email is ${data.email} and the password is ${data.password}`)
+    event.preventDefault();
+    setUser({name:data.email, is_active: true} )
    }
    const {register, handleSubmit, formState:{errors} }= useForm();
     return (
@@ -37,10 +41,17 @@ function SignUpForm(){
                 </div>
                 <button>Submit</button>
             </form>
-            <a href="/registration/signup"><button>Sign Up</button> </a>  
+                { !user.is_active &&             
+                    <a href="/registration/signup"><button>Sign Up</button> </a>  
+                }
+                { user.is_active && 
+                    <p>
+                        {user.name} is Login now
+                    </p>
+                }
         </div>
         </>
     )
 }
 
-export default SignUpForm
+export default LoginForm
